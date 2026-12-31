@@ -1,0 +1,22 @@
+{
+  "name": "eligibility-check-demo",
+  "version": "1.0.0",
+  "description": "Checks dental insurance eligibility on a fake payer portal and sends anything unclear to a person.",
+  "type": "module",
+  "scripts": {
+    "setup": "npm install && npx playwright install chromium",
+    "start": "tsx src/run.ts",
+    "watch-it": "tsx src/run.ts --show",
+    "portal": "tsx src/portal.ts",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "playwright": "1.63.0",
+    "tsx": "^4.19.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
