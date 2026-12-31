@@ -29,6 +29,10 @@ test("waiting period blocks a crown before the date, not on it, and not a fillin
   assert.equal(run({ majorWaitingUntil: "2027-01-05" }, { procedure: "crown" }).result, "VERIFIED");
   assert.equal(run({ majorWaitingUntil: "2027-01-06" }).result, "VERIFIED");
 });
+test("a blank waiting period sends a crown to a person, but not a filling", () => {
+  assert.equal(run({ majorWaitingUntil: null }, { procedure: "crown" }).result, "NEEDS_REVIEW");
+  assert.equal(run({ majorWaitingUntil: null }).result, "VERIFIED");
+});
 test("every problem is listed, not only the first", () => assert.equal(run({ annualMaxRemaining: 10, deductibleRemaining: 50 }).reasons.length, 2));
 test("portal errors and unknown members go to a person", () => {
   assert.equal(decide(visit, { kind: "error", message: "x" }).result, "NEEDS_REVIEW");
