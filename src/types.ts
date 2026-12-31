@@ -16,7 +16,7 @@ export interface Coverage {
   annualMaxRemaining: number | null;
   deductibleRemaining: number | null;
   cleaningsLeft: number | null;
-  majorWaitingUntil: string | null; // null = no waiting period shown
+  majorWaitingUntil: string | null; // null = blank on the portal
 }
 
 /** The portal lookup either found a page, found nobody, or broke. */

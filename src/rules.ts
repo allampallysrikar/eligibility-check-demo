@@ -51,7 +51,9 @@ function benefitProblems(visit: Visit, c: Coverage): string[] {
   else if (c.deductibleRemaining > 0)
     out.push(`Patient still owes $${c.deductibleRemaining} of the deductible.`);
 
-  if (visit.procedure === "crown" && c.majorWaitingUntil && visit.visitDate < c.majorWaitingUntil)
+  if (visit.procedure === "crown" && c.majorWaitingUntil === null)
+    out.push("Waiting period is blank on the portal.");
+  else if (visit.procedure === "crown" && c.majorWaitingUntil && visit.visitDate < c.majorWaitingUntil)
     out.push(`Waiting period for major work runs until ${c.majorWaitingUntil}.`);
 
   return out;
